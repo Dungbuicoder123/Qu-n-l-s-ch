@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Quản Lý Thư Viện</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <h2>Thư Viện</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <span class="icon">🏠</span> Tổng Quan
+                </a>
+                <a href="#" class="nav-item" data-target="search">
+                    <span class="icon">🔍</span> Tìm Kiếm Sách
+                </a>
+                <a href="#" class="nav-item" data-target="stock">
+                    <span class="icon">📦</span> Kiểm Tra Kho
+                </a>
+                <a href="#" class="nav-item" data-target="trends">
+                    <span class="icon">📈</span> Xu Hướng
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Hệ Thống Quản Lý Sách</h1>
+                <div class="user-profile">
+                    <span class="avatar">👤</span> Admin
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Section: Dashboard (Danh sách sách) -->
+                <section id="dashboard" class="view-section active">
+                    <div class="section-header">
+                        <h2>Danh Sách Toàn Bộ Sách</h2>
+                        <button class="btn btn-primary" onclick="loadAllBooks()">🔄 Làm mới</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã</th>
+                                    <th>Tên Sách</th>
+                                    <th>Tác Giả</th>
+                                    <th>Thể Loại</th>
+                                    <th>Giá</th>
+                                    <th>SL</th>
+                                    <th>Lượt Mượn</th>
+                                </tr>
+                            </thead>
+                            <tbody id="books-table-body">
+                                <!-- Data will be loaded here -->
+                                <tr><td colspan="7" class="text-center loading-text">Đang tải dữ liệu...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section: Search -->
+                <section id="search" class="view-section">
+                    <div class="section-header">
+                        <h2>Tìm Kiếm Sách</h2>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Nhập tên sách, tác giả, thể loại hoặc mã...">
+                        <button class="btn btn-primary" onclick="searchBooks()">Tìm Kiếm</button>
+                    </div>
+                    <div class="table-container mt-4">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã</th>
+                                    <th>Tên Sách</th>
+                                    <th>Tác Giả</th>
+                                    <th>Thể Loại</th>
+                                    <th>Giá</th>
+                                    <th>SL</th>
+                                </tr>
+                            </thead>
+                            <tbody id="search-results-body">
+                                <tr><td colspan="6" class="text-center">Hãy nhập từ khóa để tìm kiếm.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section: Stock Check -->
+                <section id="stock" class="view-section">
+                    <div class="section-header">
+                        <h2>Kiểm Tra Tồn Kho</h2>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="stockInput" placeholder="Nhập tên sách cần kiểm tra...">
+                        <button class="btn btn-primary" onclick="checkStock()">Kiểm Tra</button>
+                    </div>
+                    <div id="stock-result" class="result-card mt-4 hidden">
+                        <!-- Result injected here -->
+                    </div>
+                </section>
+
+                <!-- Section: Trends -->
+                <section id="trends" class="view-section">
+                    <div class="section-header">
+                        <h2>Xu Hướng Mượn Sách</h2>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="trendInput" placeholder="Nhập 'all' hoặc tên thể loại/sách...">
+                        <button class="btn btn-primary" onclick="checkTrends()">Xem Xu Hướng</button>
+                    </div>
+                    
+                    <div id="trend-summary" class="trend-summary mt-4 hidden"></div>
+
+                    <div class="table-container mt-4 hidden" id="trend-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Hạng</th>
+                                    <th>Tên Sách</th>
+                                    <th>Thể Loại</th>
+                                    <th>Lượt Mượn</th>
+                                    <th>Biểu đồ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trend-results-body">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
